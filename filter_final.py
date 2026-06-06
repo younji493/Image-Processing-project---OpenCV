@@ -576,11 +576,6 @@ def main():
 
             cell = cv2.resize(src, (HALF_W, HALF_H))
 
-            # 1, 2번 화면(Sketch, Halo)만 얼굴 초록색 가이드 박스 표시
-            if i >= freeze_step and bbox and i < 2:
-                sb = (bbox[0]//2, bbox[1]//2, bbox[2]//2, bbox[3]//2)
-                draw_face_box(cell, sb)
-
             is_frozen = i < freeze_step
             label = f"[{i+1}] {FILTER_INFO[i]['name']} {'FREEZE' if is_frozen else 'LIVE'}"
             color = (80, 80, 255) if is_frozen else FILTER_INFO[i]["color"]
